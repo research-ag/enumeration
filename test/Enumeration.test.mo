@@ -13,6 +13,7 @@ import RNG "RNG";
 import Tree "Tree";
 import Array "mo:core/Array";
 import Iter "mo:core/Iter";
+import Nat "mo:core/Nat";
 import Text "mo:core/Text";
 
 let n = 100;
@@ -99,4 +100,43 @@ do {
   };
   assert e.size() == 500;
   ignore Tree.validate(e.tree, e.size(), func(j) = e.at(j), Text.compare);
+};
+
+// empty enumeration and out-of-range indices
+do {
+  let e = Enumeration.empty<Text>();
+  assert (e.lookup("abc") == null);
+  assert (not e.containsKey("abc"));
+  assert (e.get(0) == null);
+  assert (e.range(0, 0).toArray() == []);
+  assert (e.sliceToArray(0, 0) == []);
+  ignore e.add("abc");
+  ignore e.add("aaa");
+  ignore e.add("bbb"); // the key array now has a reserve slot
+  assert (e.get(2) == ?"bbb");
+  assert (e.get(3) == null);
+  assert (e.get(100) == null);
+};
+
+// red-black invariants for keys added in ascending and in descending order
+do {
+  let m = 1000;
+  let asc = Enumeration.empty<Nat>();
+  let desc = Enumeration.empty<Nat>();
+  var i = 0;
+  while (i < m) {
+    assert (asc.add(i) == i);
+    assert (desc.add(m - i) == i);
+    i += 1;
+  };
+  i := 0;
+  while (i < m) {
+    assert (asc.lookup(i) == ?i);
+    assert (desc.lookup(m - i) == ?i);
+    i += 1;
+  };
+  assert (asc.lookup(m) == null);
+  assert (desc.lookup(0) == null);
+  ignore Tree.validate(asc.tree, m, func(j) = asc.at(j), Nat.compare);
+  ignore Tree.validate(desc.tree, m, func(j) = desc.at(j), Nat.compare);
 };
