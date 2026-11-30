@@ -147,15 +147,17 @@ module {
 
   // Returns the next array capacity when the array of `n_` slots is full,
   // growing by a factor of roughly sqrt(2) and rounding to a multiple of a
-  // power of two: 1, 2, 3, 4, 6, 8, 12, ..., 3 * 2 ** 29, 2 ** 31.
+  // power of two: 0, 1, 2, 3, 4, 6, 8, 12, ..., 3 * 2 ** 29, 2 ** 31.
+  // `n_ == 0` occurs when `BlobEnumeration` functions are applied to an empty
+  // `Enumeration<Blob>` (the types coincide), whose array has no slots.
   // Traps when the array already has 2 ** 31 slots: an enumeration holds at
   // most 2 ** 31 keys, so that a key's index fits into the 31 bits of a node's
-  // word next to the color. Also traps if n_ == 0.
+  // word next to the color.
   func next_size(n_ : Nat) : Nat {
-    if (n_ == 1) return 2;
+    if (n_ <= 1) return n_ + 1;
     let n = Prim.intToNat32Wrap(n_); // no wrap: the capacity is at most 2 ** 31
     if (n & 0x8000_0000 != 0) Runtime.trap("Enumeration is full (2 ** 31 keys)");
-    let s = 30 - Nat32.bitcountLeadingZero(n); // traps if n == 0
+    let s = 30 - Nat32.bitcountLeadingZero(n); // n >= 2, so s >= 0
     (((n >> s) +% 1) << s).toNat();
   };
 
