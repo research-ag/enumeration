@@ -148,8 +148,7 @@ module {
   // Returns the next array capacity when the array of `n_` slots is full,
   // growing by a factor of roughly sqrt(2) and rounding to a multiple of a
   // power of two: 0, 1, 2, 3, 4, 6, 8, 12, ..., 3 * 2 ** 29, 2 ** 31.
-  // `n_ == 0` occurs when `BlobEnumeration` functions are applied to an empty
-  // `Enumeration<Blob>` (the types coincide), whose array has no slots.
+  // `n_ == 0` is the array of an empty enumeration, which has no slots.
   // Traps when the array already has 2 ** 31 slots: an enumeration holds at
   // most 2 ** 31 keys, so that a key's index fits into the 31 bits of a node's
   // word next to the color.
@@ -230,7 +229,7 @@ module {
         // stored key `array[0]`, except on the very first insertion when no
         // element exists yet, where we use `key` itself.
         let filler = if (size == 0) key else array[0];
-        self.array := VarArray.tabulate<K>(if (size == 0) 1 else next_size(size), func(i) = if (i < size) { array[i] } else { filler });
+        self.array := VarArray.tabulate<K>(next_size(size), func(i) = if (i < size) { array[i] } else { filler });
       };
       self.array[index] := key;
       self.size_ += 1;
@@ -433,7 +432,10 @@ module {
     /// Runtime: O(1)
     public func empty() : BlobEnumeration {
       {
-        var array = [var ""];
+        // no slots, like `Enumeration.empty<Blob>()`; the first insertion
+        // allocates the array. Values created by earlier versions have
+        // one empty reserve slot instead; `insert` accepts both.
+        var array = [var] : [var Blob];
         var size_ = 0;
         var tree = (null : Tree);
       };

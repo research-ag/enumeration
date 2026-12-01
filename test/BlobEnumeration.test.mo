@@ -104,7 +104,7 @@ do {
   let e = BlobEnumeration.empty();
   assert (e.lookup("abc") == null);
   assert (not e.containsKey("abc"));
-  assert (e.get(0) == null); // `empty` allocates one reserve slot
+  assert (e.get(0) == null);
   assert (e.range(0, 0).toArray() == ([] : [Blob]));
   ignore e.add("abc");
   ignore e.add("aaa");

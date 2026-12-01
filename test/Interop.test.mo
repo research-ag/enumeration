@@ -24,3 +24,27 @@ do {
   assert (BlobEnumeration.lookup(e, "aaa") == ?1);
   assert (Enumeration.lookup<Blob>(e, Blob.compare, "abc") == ?0);
 };
+
+// an empty enumeration in the form that `BlobEnumeration.empty` created in
+// earlier versions (one empty reserve slot), as found in stable variables
+do {
+  let mk = func() : BlobEnumeration.BlobEnumeration = {
+    var array = [var ""] : [var Blob];
+    var size_ = 0;
+    var tree = null;
+  };
+  let a = mk();
+  assert (BlobEnumeration.insert(a, "abc") == (true, 0));
+  assert (BlobEnumeration.add(a, "aaa") == 1);
+  assert (BlobEnumeration.lookup(a, "aaa") == ?1);
+  let b = mk();
+  assert (Enumeration.insert<Blob>(b, Blob.compare, "abc") == (true, 0));
+  assert (Enumeration.add<Blob>(b, Blob.compare, "aaa") == 1);
+  assert (Enumeration.lookup<Blob>(b, Blob.compare, "aaa") == ?1);
+};
+
+// both modules create the same empty value
+do {
+  assert (BlobEnumeration.empty().array.size() == 0);
+  assert (Enumeration.empty<Blob>().array.size() == 0);
+};
