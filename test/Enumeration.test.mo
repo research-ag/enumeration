@@ -126,13 +126,13 @@ do {
   var i = 0;
   while (i < m) {
     assert (asc.add(i) == i);
-    assert (desc.add(m - i) == i);
+    assert (desc.add(m - i : Nat) == i);
     i += 1;
   };
   i := 0;
   while (i < m) {
     assert (asc.lookup(i) == ?i);
-    assert (desc.lookup(m - i) == ?i);
+    assert (desc.lookup(m - i : Nat) == ?i);
     i += 1;
   };
   assert (asc.lookup(m) == null);

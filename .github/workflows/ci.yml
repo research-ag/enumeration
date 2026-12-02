@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: latest
+          node-version: 24
       - uses: caffeinelabs/setup-mops@v1
       - run: mops install --locked
       - run: mops test --locked
@@ -38,7 +38,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: latest
+          node-version: 24
       - uses: caffeinelabs/setup-mops@v1
       - working-directory: examples
         run: |
@@ -59,8 +59,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: latest
-      - name: Prettier Check
-        run: |
-          npm install prettier prettier-plugin-motoko --no-save
-          npx -y prettier --plugin prettier-plugin-motoko --check '**/*.{mo,json,md}'
+          node-version: 24
+      - uses: caffeinelabs/setup-mops@v1
+      - name: Make sure mo-fmt is installed
+        run: mops toolchain bin mo-fmt
+      - name: Check Motoko formatting
+        run: mops format --check
+      - name: Check Markdown and JSON formatting
+        run: npx -y prettier --check '**/*.{json,md}'
