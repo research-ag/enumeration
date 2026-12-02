@@ -1,5 +1,12 @@
 # Enumeration changelog
 
+## 0.3.2
+
+- Fixed: `BlobEnumeration.insert` and `add` trapped with an arithmetic overflow on an empty `Enumeration<Blob>` (e.g. a stable variable whose declared type was switched from `Enumeration<Blob>` to `BlobEnumeration` while empty). The two types coincide and values can now be used with the functions of either module.
+- `BlobEnumeration.empty()` creates the same empty value as `Enumeration.empty<Blob>()`: a key array with no slots instead of one reserve slot. Empty enumerations created by earlier versions keep working with both modules.
+- Updated `core` from `2.6.2` to `2.7.1`.
+- New tests: interoperability of the two modules, empty enumerations, out-of-range `get`, keys added in ascending and descending order.
+
 ## 0.3.1
 
 - `insert` and `add` no longer allocate a closure and a heap box per call, and adding a key that is already present returns without rebuilding the path to it. Inserting a new key takes 11–12% fewer instructions and allocates 15–16% less; adding a present key takes 40–44% fewer instructions and allocates nothing (measured with moc 2.2.4).

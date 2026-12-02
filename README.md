@@ -206,12 +206,11 @@ mops build   # compile the canister to Wasm
 
 ## Formatting
 
-This project uses `prettier` with `prettier-plugin-motoko` for formatting.
-To format the code, run:
+Motoko files are formatted with `mo-fmt` (pinned in `mops.toml`, configured in `mo-fmt.toml`), Markdown and JSON with Prettier:
 
 ```bash
-npm install --no-save prettier prettier-plugin-motoko
-npx prettier --plugin prettier-plugin-motoko --write '**/*.{mo,json,md}'
+mops format
+npx -y prettier --write '**/*.{json,md}'
 ```
 
 ## Benchmarks
@@ -230,7 +229,7 @@ Run it with `mops bench` (64-bit heap), or with `[toolchain] moc = "1.16.1"` and
 The two heaps:
 
 - 32-bit heap: moc 1.16.1 with legacy persistence and the compacting GC,
-- 64-bit heap: moc 2.2.4 with enhanced orthogonal persistence and the incremental GC.
+- 64-bit heap: moc 2.2.7 with enhanced orthogonal persistence and the incremental GC.
 
 ### Memory
 

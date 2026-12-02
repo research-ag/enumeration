@@ -1,13 +1,13 @@
 [package]
 name = "enumeration"
-version = "0.3.1"
+version = "0.3.2"
 description = "Add-only set of keys with numbering and two-way lookup"
 repository = "https://github.com/research-ag/enumeration"
 keywords = [ "bijective", "map", "list" ]
 license = "Apache-2.0"
 
 [dependencies]
-core = "2.6.2"
+core = "2.7.1"
 
 [dev-dependencies]
 bench-helper = "0.0.4"
@@ -17,8 +17,9 @@ map = "9.0.1"
 moc = "1.0.0"
 
 [toolchain]
-moc = "2.2.4"
+moc = "2.2.7"
 pocket-ic = "15.0.0"
 wasm-opt = "133"
+mo-fmt = "0.5.0"
 
 [optimize]
