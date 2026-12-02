@@ -98,3 +98,18 @@ do {
   assert e.size() == 500;
   ignore Tree.validate(e.tree, e.size(), func(j) = e.at(j), Blob.compare);
 };
+
+// empty enumeration and out-of-range indices
+do {
+  let e = BlobEnumeration.empty();
+  assert (e.lookup("abc") == null);
+  assert (not e.containsKey("abc"));
+  assert (e.get(0) == null);
+  assert (e.range(0, 0).toArray() == ([] : [Blob]));
+  ignore e.add("abc");
+  ignore e.add("aaa");
+  ignore e.add("bbb"); // the key array now has a reserve slot
+  assert (e.get(2) == ?("bbb" : Blob));
+  assert (e.get(3) == null);
+  assert (e.get(100) == null);
+};
